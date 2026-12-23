@@ -1,0 +1,15 @@
+---
+services:
+  voyagers-of-nera:
+    platform: linux/amd64
+    image: indifferentbroccoli/voyagers-of-nera-server-docker
+    restart: unless-stopped
+    container_name: voyagers-of-nera
+    stop_grace_period: 30s
+    ports:
+      - 7777:7777/udp
+      - 7778:7778/udp
+    env_file:
+      - .env
+    volumes:
+      - ./voyagers-of-nera:/home/steam/voyagers-of-nera
